@@ -1,0 +1,3021 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!-- Métadonnées essentielles -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Cahier des charges complet pour application MVC PHP PDO - Formation DWWM MODE 83">
+    <meta name="keywords" content="MVC, PHP, PDO, Formation, DWWM, Cahier des charges">
+    <meta name="language" content="French">
+    <meta name="robots" content="index, follow">
+    <meta name="distribution" content="global">
+    <meta name="author" content="Jean-Claude Lugo - MODE 83">
+    
+    <link rel="shortcut icon" href="images/favicon-mvc.png" type="image/x-icon">
+    
+    <title>Cahier des charges - Application MVC PHP PDO | MODE 83</title>
+    
+    <!-- Bootstrap 5.3.0 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Styles personnalisés -->
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #7c3aed;
+            --accent-color: #f59e0b;
+            --success-color: #10b981;
+            --danger-color: #ef4444;
+            --dark-color: #1e293b;
+            --light-color: #f8fafc;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--dark-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Particules animées en arrière-plan */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+        
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 15s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
+            25% { transform: translateY(-100px) translateX(50px) rotate(90deg); }
+            50% { transform: translateY(-200px) translateX(-50px) rotate(180deg); }
+            75% { transform: translateY(-100px) translateX(100px) rotate(270deg); }
+        }
+        
+        /* Header hero */
+        .hero-section {
+            background: var(--gradient-1);
+            color: white;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.1)" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            animation: fadeInDown 1s ease;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+        
+        .hero-badges {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeIn 1s ease 0.4s both;
+        }
+        
+        .hero-badge {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 500;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .hero-badge:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Container principal */
+        .main-container {
+            background: white;
+            margin-top: -50px;
+            border-radius: 30px 30px 0 0;
+            box-shadow: 0 -10px 50px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 1;
+            padding-bottom: 50px;
+        }
+        
+        /* Navigation sticky */
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            z-index: 100;
+            padding: 15px 0;
+            border-radius: 30px 30px 0 0;
+        }
+        
+        .nav-pills .nav-link {
+            color: var(--dark-color);
+            font-weight: 500;
+            border-radius: 20px;
+            padding: 12px 25px;
+            transition: all 0.3s ease;
+            margin: 0 5px;
+        }
+        
+        .nav-pills .nav-link:hover {
+            background: var(--light-color);
+            transform: translateY(-2px);
+        }
+        
+        .nav-pills .nav-link.active {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        /* Sections */
+        .content-section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--gradient-1);
+            border-radius: 2px;
+        }
+        
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: #64748b;
+            margin-bottom: 40px;
+        }
+        
+        /* Cards */
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+            border: 2px solid transparent;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            border-color: var(--primary-color);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-1);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+        
+        .feature-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+        
+        .feature-description {
+            color: #64748b;
+            line-height: 1.8;
+        }
+        
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 40px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--gradient-1);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: auto;
+            margin-right: 0;
+        }
+        
+        .timeline-content {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 45%;
+            position: relative;
+        }
+        
+        .timeline-icon {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            border: 5px solid white;
+        }
+        
+        /* Code blocks */
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.9rem;
+            position: relative;
+            overflow-x: auto;
+        }
+        
+        .code-block::before {
+            content: attr(data-lang);
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: var(--gradient-1);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .code-line {
+            display: block;
+            padding: 2px 0;
+        }
+        
+        /* Tables */
+        .spec-table {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .spec-table thead {
+            background: var(--gradient-1);
+            color: white;
+        }
+        
+        .spec-table th {
+            padding: 20px;
+            font-weight: 600;
+            border: none;
+        }
+        
+        .spec-table td {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .spec-table tbody tr:hover {
+            background: var(--light-color);
+        }
+        
+        /* Alerts personnalisés */
+        .custom-alert {
+            border-radius: 15px;
+            padding: 20px;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin: 20px 0;
+        }
+        
+        .alert-info-custom {
+            background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%);
+            color: #075985;
+        }
+        
+        .alert-warning-custom {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            color: #92400e;
+        }
+        
+        .alert-success-custom {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            color: #065f46;
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 50px 0;
+            margin-top: 50px;
+        }
+        
+        .footer-gradient {
+            background: var(--gradient-1);
+            height: 5px;
+            width: 100%;
+        }
+        
+        /* Boutons */
+        .btn-gradient {
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-gradient:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
+        
+        .btn-outline-gradient {
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            background: transparent;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-gradient:hover {
+            background: var(--gradient-1);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        /* Badge */
+        .custom-badge {
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        
+        .badge-primary-custom {
+            background: var(--gradient-1);
+            color: white;
+        }
+        
+        .badge-success-custom {
+            background: var(--gradient-4);
+            color: white;
+        }
+        
+        .badge-warning-custom {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: white;
+        }
+        
+        /* Checklist */
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .checklist li {
+            padding: 15px;
+            margin-bottom: 10px;
+            background: var(--light-color);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .checklist li:hover {
+            background: #e2e8f0;
+            transform: translateX(10px);
+        }
+        
+        .checklist li::before {
+            content: '\f26b';
+            font-family: 'bootstrap-icons';
+            color: var(--success-color);
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+        
+        /* Scroll to top button */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-1);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .scroll-top.visible {
+            opacity: 1;
+        }
+        
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.5);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-content {
+                width: calc(100% - 80px);
+                margin-left: 80px !important;
+            }
+            
+            .timeline-icon {
+                left: 30px;
+            }
+            
+            .nav-pills {
+                flex-direction: column;
+            }
+            
+            .nav-pills .nav-link {
+                margin: 5px 0;
+            }
+        }
+        
+        /* Animations supplémentaires */
+        .fade-in {
+            animation: fadeIn 1s ease;
+        }
+        
+        .slide-in-left {
+            animation: slideInLeft 0.8s ease;
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .slide-in-right {
+            animation: slideInRight 0.8s ease;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        /* Progress bar */
+        .progress-custom {
+            height: 8px;
+            border-radius: 50px;
+            background: #e2e8f0;
+            overflow: hidden;
+        }
+        
+        .progress-bar-custom {
+            height: 100%;
+            background: var(--gradient-1);
+            border-radius: 50px;
+            transition: width 0.5s ease;
+        }
+
+        /* ========================================================================
+   BARRE DE DÉFILEMENT PERSONNALISÉE - GOOGLE CHROME UNIQUEMENT
+   Utilise toutes les couleurs de la page avec effets et animations
+   ======================================================================== */
+
+/* Largeur de la scrollbar */
+::-webkit-scrollbar {
+    width: 14px;
+    height: 14px;
+}
+
+/* Track (fond de la scrollbar) avec gradient animé */
+::-webkit-scrollbar-track {
+    background: linear-gradient(
+        180deg,
+        #667eea 0%,
+        #764ba2 25%,
+        #f59e0b 50%,
+        #10b981 75%,
+        #4facfe 100%
+    );
+    background-size: 100% 400%;
+    animation: scrollTrackGradient 15s ease infinite;
+    border-radius: 10px;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Animation du gradient du track */
+@keyframes scrollTrackGradient {
+    0% {
+        background-position: 0% 0%;
+    }
+    50% {
+        background-position: 0% 100%;
+    }
+    100% {
+        background-position: 0% 0%;
+    }
+}
+
+/* Thumb (curseur de la scrollbar) avec gradient et ombre */
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+        135deg,
+        #667eea 0%,
+        #764ba2 50%,
+        #f5576c 100%
+    );
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 
+        0 4px 15px rgba(102, 126, 234, 0.5),
+        inset 0 1px 3px rgba(255, 255, 255, 0.4);
+    transition: all 0.3s ease;
+}
+
+/* Effet au survol du thumb */
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(
+        135deg,
+        #f5576c 0%,
+        #f093fb 50%,
+        #667eea 100%
+    );
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 
+        0 6px 25px rgba(245, 87, 108, 0.7),
+        0 0 20px rgba(240, 147, 251, 0.5),
+        inset 0 1px 5px rgba(255, 255, 255, 0.6);
+    transform: scale(1.1);
+    cursor: pointer;
+}
+
+/* Effet lors du clic (active) */
+::-webkit-scrollbar-thumb:active {
+    background: linear-gradient(
+        135deg,
+        #10b981 0%,
+        #43e97b 50%,
+        #38f9d7 100%
+    );
+    box-shadow: 
+        0 2px 10px rgba(16, 185, 129, 0.8),
+        0 0 30px rgba(56, 249, 215, 0.6),
+        inset 0 2px 8px rgba(255, 255, 255, 0.7);
+    transform: scale(0.95);
+}
+
+/* Coins de la scrollbar (intersection verticale/horizontale) */
+::-webkit-scrollbar-corner {
+    background: linear-gradient(
+        135deg,
+        #667eea 0%,
+        #764ba2 100%
+    );
+    border-radius: 10px;
+}
+
+/* ========================================================================
+   EFFETS SUPPLÉMENTAIRES ET ANIMATIONS
+   ======================================================================== */
+
+/* Animation pulsante subtile du thumb */
+::-webkit-scrollbar-thumb {
+    animation: thumbPulse 3s ease-in-out infinite;
+}
+
+@keyframes thumbPulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.85;
+    }
+}
+
+/* Effet de brillance qui se déplace sur le thumb */
+::-webkit-scrollbar-thumb::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.4),
+        transparent
+    );
+    animation: shineEffect 3s ease-in-out infinite;
+}
+
+@keyframes shineEffect {
+    0% {
+        left: -100%;
+    }
+    50%, 100% {
+        left: 100%;
+    }
+}
+
+/* Variante avec track plus sombre pour meilleur contraste */
+::-webkit-scrollbar-track {
+    background: linear-gradient(
+        180deg,
+        rgba(102, 126, 234, 0.3) 0%,
+        rgba(118, 59, 162, 0.3) 25%,
+        rgba(245, 158, 11, 0.3) 50%,
+        rgba(16, 185, 129, 0.3) 75%,
+        rgba(79, 172, 254, 0.3) 100%
+    );
+    background-size: 100% 400%;
+    animation: scrollTrackGradient 15s ease infinite;
+}
+
+/* Effet arc-en-ciel au hover avec transition fluide */
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(
+        135deg,
+        #667eea 0%,
+        #764ba2 14%,
+        #f5576c 28%,
+        #f093fb 42%,
+        #f59e0b 56%,
+        #10b981 70%,
+        #4facfe 84%,
+        #38f9d7 100%
+    );
+    background-size: 200% 200%;
+    animation: rainbowScroll 2s ease infinite;
+}
+
+@keyframes rainbowScroll {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Effet néon au survol */
+::-webkit-scrollbar-thumb:hover {
+    box-shadow: 
+        0 0 10px rgba(102, 126, 234, 0.8),
+        0 0 20px rgba(118, 59, 162, 0.6),
+        0 0 30px rgba(245, 87, 108, 0.4),
+        0 0 40px rgba(240, 147, 251, 0.3),
+        inset 0 0 10px rgba(255, 255, 255, 0.5);
+    animation: neonPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes neonPulse {
+    0%, 100% {
+        filter: brightness(1);
+    }
+    50% {
+        filter: brightness(1.3);
+    }
+}
+
+/* Particles flottantes dans le track (effet visuel avancé) */
+::-webkit-scrollbar-track::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle, rgba(255, 255, 255, 0.3) 1px, transparent 1px),
+        radial-gradient(circle, rgba(245, 158, 11, 0.2) 1px, transparent 1px),
+        radial-gradient(circle, rgba(102, 126, 234, 0.2) 1px, transparent 1px);
+    background-size: 50px 50px, 80px 80px, 100px 100px;
+    background-position: 0 0, 40px 60px, 130px 270px;
+    animation: floatingParticles 20s linear infinite;
+}
+
+@keyframes floatingParticles {
+    0% {
+        background-position: 0 0, 40px 60px, 130px 270px;
+    }
+    100% {
+        background-position: 0 1000px, 40px 1060px, 130px 1270px;
+    }
+}
+
+/* Effet de glissement fluide */
+::-webkit-scrollbar-thumb {
+    transition: 
+        background 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        border 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Effet de glow progressif */
+@keyframes glowEffect {
+    0%, 100% {
+        box-shadow: 
+            0 0 5px rgba(102, 126, 234, 0.5),
+            0 0 10px rgba(118, 59, 162, 0.4);
+    }
+    25% {
+        box-shadow: 
+            0 0 10px rgba(245, 87, 108, 0.6),
+            0 0 20px rgba(240, 147, 251, 0.5);
+    }
+    50% {
+        box-shadow: 
+            0 0 15px rgba(245, 158, 11, 0.7),
+            0 0 30px rgba(16, 185, 129, 0.6);
+    }
+    75% {
+        box-shadow: 
+            0 0 10px rgba(79, 172, 254, 0.6),
+            0 0 20px rgba(56, 249, 215, 0.5);
+    }
+}
+
+::-webkit-scrollbar-thumb {
+    animation: 
+        thumbPulse 3s ease-in-out infinite,
+        glowEffect 4s ease-in-out infinite;
+}
+    </style>
+</head>
+<body>
+    <!-- Particules animées -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container text-center">
+            <h1 class="hero-title">
+                <i class="bi bi-diagram-3-fill me-3"></i>
+                Cahier des charges
+            </h1>
+            <p class="hero-subtitle">
+                Application de gestion de tâches - Architecture MVC PHP PDO
+            </p>
+            <div class="hero-badges">
+                <span class="hero-badge">
+                    <i class="bi bi-code-slash me-2"></i>PHP 8+
+                </span>
+                <span class="hero-badge">
+                    <i class="bi bi-database me-2"></i>MySQL / PDO
+                </span>
+                <span class="hero-badge">
+                    <i class="bi bi-bootstrap me-2"></i>Bootstrap 5.3.0
+                </span>
+                <span class="hero-badge">
+                    <i class="bi bi-star-fill me-2"></i>Formation DWWM
+                </span>
+                <span class="hero-badge">
+                    <i class="bi bi-building me-2"></i>MODE 83
+                </span>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Navigation Sticky -->
+        <nav class="sticky-nav">
+            <div class="container">
+                <ul class="nav nav-pills justify-content-center flex-wrap" id="mainNav">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#introduction">
+                            <i class="bi bi-house-door me-2"></i>Introduction
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#objectifs">
+                            <i class="bi bi-bullseye me-2"></i>Objectifs
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#architecture">
+                            <i class="bi bi-diagram-3 me-2"></i>Architecture
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#fonctionnalites">
+                            <i class="bi bi-list-check me-2"></i>Fonctionnalités
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#specifications">
+                            <i class="bi bi-gear me-2"></i>Spécifications
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#etapes">
+                            <i class="bi bi-calendar-check me-2"></i>Étapes
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#conclusion">
+                            <i class="bi bi-check-circle me-2"></i>Conclusion
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+        
+        <!-- Section Introduction -->
+        <section id="introduction" class="content-section">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="section-title">Introduction au projet</h2>
+                    <p class="section-subtitle">Développez votre première application web professionnelle avec l'architecture MVC</p>
+                </div>
+                
+                <div class="row align-items-center mb-5">
+                    <div class="col-lg-6 mb-4">
+                        <div class="slide-in-left">
+                            <h3 class="mb-4">
+                                <i class="bi bi-rocket-takeoff-fill text-primary me-2"></i>
+                                Bienvenue dans votre formation pratique
+                            </h3>
+                            <p class="lead mb-4">
+                                Ce projet marque le début de votre parcours en tant que <strong>Développeur Web et Web Mobile (DWWM)</strong>. <br> Vous allez construire une application complète de gestion de tâches pour un salon de coiffure en utilisant les technologies web les plus demandées sur le marché professionnel.
+                            </p>
+                            <div class="custom-alert alert-info-custom">
+                                <h5>
+                                    <i class="bi bi-info-circle-fill me-2"></i>
+                                    Point de départ
+                                </h5>
+                                <p class="mb-0">
+                                    Vous <strong>partirez de zéro</strong> : aucune ligne de code ne vous sera fournie au départ. <br> Cette approche vous permettra de comprendre chaque étape du développement et de développer votre autonomie en tant que développeur.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 mb-4">
+                        <div class="slide-in-right">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="bi bi-mortarboard-fill"></i>
+                                </div>
+                                <h4 class="feature-title">Compétences développées</h4>
+                                <ul class="checklist">
+                                    <li>Architecture MVC (Modèle-Vue-Contrôleur)</li>
+                                    <li>PHP Orienté Objet (POO)</li>
+                                    <li>Gestion de base de données avec PDO</li>
+                                    <li>Sécurité web (injections SQL, XSS)</li>
+                                    <li>Interface responsive avec Bootstrap</li>
+                                    <li>JavaScript interactif moderne</li>
+                                    <li>Bonnes pratiques de développement</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="feature-card fade-in">
+                            <div class="feature-icon">
+                                <i class="bi bi-journal-code"></i>
+                            </div>
+                            <h4 class="feature-title">Contexte du projet</h4>
+                            <p class="feature-description">
+                                Le <strong>Salon ND COLOR</strong> souhaite moderniser la gestion de ses tâches quotidiennes.<br> Vous développerez une application web permettant de créer, modifier, consulter et supprimer des tâches avec un système de priorités et de statuts.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="feature-card fade-in" style="animation-delay: 0.2s;">
+                            <div class="feature-icon" style="background: var(--gradient-2);">
+                                <i class="bi bi-trophy-fill"></i>
+                            </div>
+                            <h4 class="feature-title">Objectif pédagogique</h4>
+                            <p class="feature-description">
+                                Maîtriser le développement web full-stack en créant une application fonctionnelle et sécurisée. <br> Vous apprendrez à structurer votre code de manière professionnelle et à respecter les standards de l'industrie.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="feature-card fade-in" style="animation-delay: 0.4s;">
+                            <div class="feature-icon" style="background: var(--gradient-3);">
+                                <i class="bi bi-graph-up-arrow"></i>
+                            </div>
+                            <h4 class="feature-title">Employabilité</h4>
+                            <p class="feature-description">
+                                Ce projet constituera une pièce maîtresse de votre portfolio professionnel. <br> L'architecture MVC et les bonnes pratiques appliquées sont des compétences recherchées par les entreprises.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="custom-alert alert-warning-custom mt-4">
+                    <h5>
+                        <i class="bi bi-lightbulb-fill me-2"></i>
+                        Approche pédagogique
+                    </h5>
+                    <p class="mb-0">
+                        Ce cahier des charges est conçu pour vous accompagner progressivement. <br> Chaque section détaille les fonctionnalités attendues, les technologies à utiliser, et les étapes de développement. <br> N'hésitez pas à consulter la documentation officielle et à expérimenter !
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section Objectifs -->
+        <section id="objectifs" class="content-section bg-light">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="section-title">Objectifs du projet</h2>
+                    <p class="section-subtitle">Les compétences et connaissances que vous allez acquérir</p>
+                </div>
+                
+                <div class="row mb-5">
+                    <div class="col-lg-6 mb-4">
+                        <div class="feature-card">
+                            <h4 class="mb-4">
+                                <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                Objectifs techniques
+                            </h4>
+                            <div class="mb-3">
+                                <h6 class="fw-bold">
+                                    <span class="custom-badge badge-primary-custom me-2">Backend</span>
+                                    Développement PHP
+                                </h6>
+                                <ul class="mt-2">
+                                    <li>Maîtriser la Programmation Orientée Objet (POO) en PHP</li>
+                                    <li>Implémenter l'architecture MVC de manière professionnelle</li>
+                                    <li>Utiliser PDO pour les interactions avec la base de données</li>
+                                    <li>Appliquer les principes de sécurité web (protection contre injections SQL, XSS)</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <h6 class="fw-bold">
+                                    <span class="custom-badge badge-success-custom me-2">Database</span>
+                                    Gestion de données
+                                </h6>
+                                <ul class="mt-2">
+                                    <li>Concevoir et créer une base de données MySQL relationnelle</li>
+                                    <li>Écrire des requêtes SQL optimisées (SELECT, INSERT, UPDATE, DELETE)</li>
+                                    <li>Comprendre les relations entre tables et les contraintes d'intégrité</li>
+                                    <li>Utiliser les transactions et les requêtes préparées</li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h6 class="fw-bold">
+                                    <span class="custom-badge badge-warning-custom me-2">Frontend</span>
+                                    Interface utilisateur
+                                </h6>
+                                <ul class="mt-2">
+                                    <li>Créer une interface responsive avec Bootstrap 5.3.0</li>
+                                    <li>Intégrer du JavaScript moderne pour l'interactivité</li>
+                                    <li>Améliorer l'expérience utilisateur (UX) avec des animations</li>
+                                    <li>Respecter les principes d'accessibilité web (WCAG)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-6 mb-4">
+                        <div class="feature-card">
+                            <h4 class="mb-4">
+                                <i class="bi bi-award-fill text-warning me-2"></i>
+                                Objectifs professionnels
+                            </h4>
+                            
+                            <div class="mb-4">
+                                <h6 class="fw-bold">
+                                    <i class="bi bi-people-fill text-primary me-2"></i>
+                                    Compétences métier
+                                </h6>
+                                <p>
+                                    Développer une compréhension approfondie du cycle de développement d'une application web, de la conception à la mise en production. <br> Apprendre à travailler avec un cahier des charges et à respecter les délais.
+                                </p>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <h6 class="fw-bold">
+                                    <i class="bi bi-code-square text-success me-2"></i>
+                                    Bonnes pratiques
+                                </h6>
+                                <ul>
+                                    <li>Écrire un code propre, commenté et maintenable</li>
+                                    <li>Respecter les conventions de nommage et la structure MVC</li>
+                                    <li>Versionner son code avec Git</li>
+                                    <li>Documenter son projet de manière professionnelle</li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h6 class="fw-bold">
+                                    <i class="bi bi-briefcase-fill text-warning me-2"></i>
+                                    Portfolio professionnel et dossier projet
+                                </h6>
+                                <p>
+                                    Créer un projet de qualité professionnelle qui pourra être présenté lors d'entretiens d'embauche ou devant un jury. <br> Ce projet démontre votre capacité à développer une application complète de A à Z.
+                                </p>
+                            </div>
+                            
+                            <div class="custom-alert alert-success-custom mt-3">
+                                <p class="mb-0">
+                                    <i class="bi bi-star-fill me-2"></i>
+                                    <strong>Certification :</strong> <br> Ce projet vous prépare aux compétences requises pour l'obtention du titre professionnel DWWM <br> (RNCP niveau 5).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-12">
+                        <div class="feature-card">
+                            <h4 class="text-center mb-4">
+                                <i class="bi bi-bar-chart-fill text-info me-2"></i>
+                                Niveaux de compétences attendus
+                            </h4>
+                            <div class="row">
+                                <div class="col-md-3 mb-3">
+                                    <h6>PHP / POO</h6>
+                                    <div class="progress-custom">
+                                        <div class="progress-bar-custom" style="width: 90%;" data-target="90"></div>
+                                    </div>
+                                    <small class="text-muted">Expert</small>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <h6>MVC architecture</h6>
+                                    <div class="progress-custom">
+                                        <div class="progress-bar-custom" style="width: 85%;" data-target="85"></div>
+                                    </div>
+                                    <small class="text-muted">Avancé</small>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <h6>SQL / PDO</h6>
+                                    <div class="progress-custom">
+                                        <div class="progress-bar-custom" style="width: 80%;" data-target="80"></div>
+                                    </div>
+                                    <small class="text-muted">Avancé</small>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <h6>Bootstrap / JS</h6>
+                                    <div class="progress-custom">
+                                        <div class="progress-bar-custom" style="width: 75%;" data-target="75"></div>
+                                    </div>
+                                    <small class="text-muted">Intermédiaire+</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section Architecture -->
+        <section id="architecture" class="content-section">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="section-title">Architecture MVC</h2>
+                    <p class="section-subtitle">Comprendre et implémenter le modèle Modèle-Vue-Contrôleur</p>
+                </div>
+                
+                <div class="row mb-5">
+                    <div class="col-lg-6 mb-4">
+                        <div class="feature-card">
+                            <h4 class="mb-4">
+                                <i class="bi bi-diagram-3-fill text-primary me-2"></i>
+                                Qu'est-ce que le MVC ?
+                            </h4>
+                            <p class="lead mb-4">
+                                Le <strong>MVC (Model-View-Controller)</strong> est un patron d'architecture logicielle qui sépare les données, la logique métier et l'interface utilisateur en trois composants distincts.
+                            </p>
+                            
+                            <div class="mb-4">
+                                <h6 class="fw-bold text-danger">
+                                    <i class="bi bi-database-fill me-2"></i>
+                                    Modèle (Model)
+                                </h6>
+                                <p>
+                                    Gère les <strong>données</strong> et la <strong>logique métier</strong>. <br> Il interagit directement avec la base de données et contient les règles de gestion de l'application.
+                                </p>
+                                <div class="code-block" data-lang="PHP">
+                                    <pre>
+<span class="code-line">class Task {</span>
+<span class="code-line">    private $conn;</span>
+<span class="code-line">    public function getAll() { ... }</span>
+<span class="code-line">    public function create() { ... }</span>
+<span class="code-line">}</span>
+                                    </pre>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <h6 class="fw-bold text-success">
+                                    <i class="bi bi-eye-fill me-2"></i>
+                                    Vue (View)
+                                </h6>
+                                <p>
+                                    Gère l'<strong>affichage</strong> et la <strong>présentation</strong>. <br> Elle reçoit les données du contrôleur et les affiche à l'utilisateur <br> (HTML, CSS, JS).
+                                </p>
+                                <div class="code-block" data-lang="HTML">
+                                    <pre>
+<span class="code-line">&lt;?php foreach($tasks as $task): ?&gt;</span>
+<span class="code-line">    &lt;div class="task-card"&gt;</span>
+<span class="code-line">        &lt;h5&gt;&lt;?= $task['title'] ?&gt;&lt;/h5&gt;</span>
+<span class="code-line">    &lt;/div&gt;</span>
+<span class="code-line">&lt;?php endforeach; ?&gt;</span>
+                                    </pre>
+                                
+</div>
+                            </div>
+                            
+                            <div>
+                                <h6 class="fw-bold text-warning">
+                                    <i class="bi bi-gear-fill me-2"></i>
+                                    Contrôleur (Controller)
+                                </h6>
+                                <p>
+                                    Gère la <strong>logique applicative</strong> et fait le lien entre le Modèle et la Vue. <br> Il traite les requêtes de l'utilisateur.
+                                </p>
+                                <div class="code-block" data-lang="PHP">
+                                    <pre>
+<span class="code-line">class TaskController {</span>
+<span class="code-line">    public function index() {</span>
+<span class="code-line">        $tasks = $this->task->getAll();</span>
+<span class="code-line">        require 'views/tasks/index.php';</span>
+<span class="code-line">    }</span>
+<span class="code-line">}</span>
+                                    </pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-6 mb-4">
+                        <div class="feature-card">
+                            <h4 class="mb-4">
+                                <i class="bi bi-folder-fill text-success me-2"></i>
+                                Structure des dossiers et fichiers
+                            </h4>
+                            
+                            <div class="code-block" data-lang="Structure">
+<span class="code-line">📁 salon-tasks/</span>
+<span class="code-line">│</span>
+<span class="code-line">├── 📁 config/</span>
+<span class="code-line">│   └── 📄 database.php          # Connexion BDD</span>
+<span class="code-line">│</span>
+<span class="code-line">├── 📁 controllers/</span>
+<span class="code-line">│   └── 📄 TaskController.php    # Logique métier</span>
+<span class="code-line">│</span>
+<span class="code-line">├── 📁 models/</span>
+<span class="code-line">│   └── 📄 Task.php              # Modèle de données</span>
+<span class="code-line">│</span>
+<span class="code-line">├── 📁 views/</span>
+<span class="code-line">│   ├── 📁 layout/</span>
+<span class="code-line">│   │   ├── 📄 header.php        # En-tête commun</span>
+<span class="code-line">│   │   └── 📄 footer.php        # Pied de page commun</span>
+<span class="code-line">│   └── 📁 tasks/</span>
+<span class="code-line">│       ├── 📄 index.php         # Liste des tâches</span>
+<span class="code-line">│       ├── 📄 create.php        # Formulaire création</span>
+<span class="code-line">│       └── 📄 edit.php          # Formulaire édition</span>
+<span class="code-line">│</span>
+<span class="code-line">├── 📁 assets/</span>
+<span class="code-line">│   ├── 📁 css/</span>
+<span class="code-line">│   │   └── 📄 style.css         # Styles personnalisés</span>
+<span class="code-line">│   └── 📁 js/</span>
+<span class="code-line">│       └── 📄 script.js         # JavaScript interactif</span>
+<span class="code-line">│</span>
+<span class="code-line">├── 📄 index.php                 # Point d'entrée (routeur)</span>
+<span class="code-line">├── 📄 database.sql              # Script SQL</span>
+<span class="code-line">└── 📄 README.md                 # Documentation</span>
+                            </div>
+                            
+                            <div class="custom-alert alert-info-custom mt-4">
+                                <h6>
+                                    <i class="bi bi-lightbulb-fill me-2"></i>
+                                    Avantages de l'architecture MVC
+                                </h6>
+                                <ul class="mb-0">
+                                    <li><strong>Séparation des responsabilités</strong> : <br> Chaque composant a un rôle bien défini</li>
+                                    <li><strong>Maintenabilité</strong> : <br> Modifications facilitées sans casser le code</li>
+                                    <li><strong>Réutilisabilité</strong> : <br> Les composants peuvent être réutilisés</li>
+                                    <li><strong>Testabilité</strong> : <br> Tests unitaires plus faciles à écrire</li>
+                                    <li><strong>Travail en équipe</strong> : <br> Plusieurs développeurs peuvent travailler simultanément</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-12">
+                        <div class="feature-card">
+                            <h4 class="text-center mb-4">
+                                <i class="bi bi-arrow-repeat text-info me-2"></i>
+                                Flux de données dans l'application MVC
+                            </h4>
+                            <div class="text-center">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 400'%3E%3Crect x='50' y='50' width='150' height='100' fill='%23667eea' rx='10'/%3E%3Ctext x='125' y='105' text-anchor='middle' fill='white' font-size='18' font-weight='bold'%3EUtilisateur%3C/text%3E%3Crect x='325' y='50' width='150' height='100' fill='%23f59e0b' rx='10'/%3E%3Ctext x='400' y='105' text-anchor='middle' fill='white' font-size='18' font-weight='bold'%3EContrôleur%3C/text%3E%3Crect x='600' y='50' width='150' height='100' fill='%23ef4444' rx='10'/%3E%3Ctext x='675' y='105' text-anchor='middle' fill='white' font-size='18' font-weight='bold'%3EModèle%3C/text%3E%3Crect x='325' y='250' width='150' height='100' fill='%2310b981' rx='10'/%3E%3Ctext x='400' y='305' text-anchor='middle' fill='white' font-size='18' font-weight='bold'%3EVue%3C/text%3E%3Cpath d='M 200 100 L 325 100' stroke='%23333' stroke-width='3' fill='none' marker-end='url(%23arrowhead)'/%3E%3Cpath d='M 475 100 L 600 100' stroke='%23333' stroke-width='3' fill='none' marker-end='url(%23arrowhead)'/%3E%3Cpath d='M 650 150 L 450 250' stroke='%23333' stroke-width='3' fill='none' marker-end='url(%23arrowhead)'/%3E%3Cpath d='M 350 250 L 150 150' stroke='%23333' stroke-width='3' fill='none' marker-end='url(%23arrowhead)'/%3E%3Cdefs%3E%3Cmarker id='arrowhead' markerWidth='10' markerHeight='10' refX='9' refY='3' orient='auto'%3E%3Cpolygon points='0 0, 10 3, 0 6' fill='%23333' /%3E%3C/marker%3E%3C/defs%3E%3Ctext x='260' y='90' fill='%23666' font-size='14'%3E1. Requête%3C/text%3E%3Ctext x='535' y='90' fill='%23666' font-size='14'%3E2. Données%3C/text%3E%3Ctext x='520' y='210' fill='%23666' font-size='14'%3E3. Résultat%3C/text%3E%3Ctext x='210' y='210' fill='%23666' font-size='14'%3E4. Affichage%3C/text%3E%3C/svg%3E" alt="Flux MVC" class="img-fluid" style="max-width: 600px;">
+                            </div>
+                            <div class="row mt-4">
+                                <div class="col-md-3 text-center">
+                                    <h6 class="text-primary">1. Requête</h6>
+                                    <p class="small">L'utilisateur envoie une requête <br> (clic, soumission de formulaire)</p>
+                                </div>
+                                <div class="col-md-3 text-center">
+                                    <h6 class="text-warning">2. Traitement</h6>
+                                    <p class="small">Le contrôleur appelle le modèle pour récupérer/modifier les données</p>
+                                </div>
+                                <div class="col-md-3 text-center">
+                                    <h6 class="text-danger">3. Données</h6>
+                                    <p class="small">Le modèle retourne les données au contrôleur</p>
+                                </div>
+                                <div class="col-md-3 text-center">
+                                    <h6 class="text-success">4. Affichage</h6>
+                                    <p class="small">Le contrôleur passe les données à la vue qui génère l'HTML</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section Fonctionnalités -->
+        <section id="fonctionnalites" class="content-section bg-light">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="section-title">Fonctionnalités CRUD</h2>
+                    <p class="section-subtitle">Create, Read, Update, Delete - Les opérations essentielles</p>
+                </div>
+                
+                <div class="row mb-5">
+                    <div class="col-md-6 col-lg-3 mb-4">
+                        <div class="feature-card text-center">
+                            <div class="feature-icon mx-auto" style="background: var(--gradient-4);">
+                                <i class="bi bi-plus-circle-fill"></i>
+                            </div>
+                            <h4 class="feature-title">CREATE</h4>
+                            <p class="feature-description">
+                                Créer de nouvelles tâches avec titre, description, statut et priorité
+                            </p>
+                            <span class="custom-badge badge-success-custom">POST</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-4">
+                        <div class="feature-card text-center">
+                            <div class="feature-icon mx-auto" style="background: var(--gradient-3);">
+                                <i class="bi bi-eye-fill"></i>
+                            </div>
+                            <h4 class="feature-title">READ</h4>
+                            <p class="feature-description">
+                                Afficher la liste de toutes les tâches et consulter les détails
+                            </p>
+                            <span class="custom-badge badge-primary-custom">GET</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-4">
+                        <div class="feature-card text-center">
+                            <div class="feature-icon mx-auto" style="background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);">
+                                <i class="bi bi-pencil-fill"></i>
+                            </div>
+                            <h4 class="feature-title">UPDATE</h4>
+                            <p class="feature-description">
+                                Modifier les informations d'une tâche existante
+                            </p>
+                            <span class="custom-badge badge-warning-custom">POST</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-4">
+                        <div class="feature-card text-center">
+                            <div class="feature-icon mx-auto" style="background: var(--gradient-2);">
+                                <i class="bi bi-trash-fill"></i>
+                            </div>
+                            <h4 class="feature-title">DELETE</h4>
+                            <p class="feature-description">
+                                Supprimer définitivement une tâche après confirmation
+                            </p>
+                            <span class="custom-badge" style="background: #ef4444; color: white;">GET</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-lg-6 mb-4">
+                        <div class="feature-card">
+                            <h4 class="mb-4">
+                                <i class="bi bi-list-ul text-primary me-2"></i>
+                                Fonctionnalités détaillées
+                            </h4>
+                            
+                            <div class="mb-4">
+                                <h6 class="fw-bold">
+                                    <span class="custom-badge badge-success-custom me-2">1</span>
+                                    Création de tâches
+                                </h6>
+                                <ul>
+                                    <li>Formulaire de création avec validation</li>
+                                    <li>Champs : Titre (obligatoire), Description, Statut, Priorité</li>
+                                    <li>Valeurs par défaut : Statut "En attente", Priorité "Moyenne"</li>
+                                    <li>Message de confirmation après création</li>
+                                    <li>Redirection automatique vers la liste</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <h6 class="fw-bold">
+                                    <span class="custom-badge badge-primary-custom me-2">2</span>
+                                    Consultation des tâches
+                                </h6>
+                                <ul>
+                                    <li>Affichage sous forme de cartes (cards)</li>
+                                    <li>Vue d'ensemble : titre, description, statut, priorité</li>
+                                    <li>Badges colorés selon la priorité et le statut</li>
+                                    <li>Statistiques en temps réel (tâches en attente, en cours, terminées)</li>
+                                    <li>Design responsive adapté mobile/tablette/desktop</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <h6 class="fw-bold">
+                                    <span class="custom-badge badge-warning-custom me-2">3</span>
+                                    Modification de tâches
+                                </h6>
+                                <ul>
+                                    <li>Formulaire pré-rempli avec les données existantes</li>
+                                    <li>Modification de tous les champs</li>
+                                    <li>Affichage des dates de création et modification</li>
+                                    <li>Validation des données avant enregistrement</li>
+                                    <li>Message de confirmation après modification</li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h6 class="fw-bold">
+                                    <span class="custom-badge me-2" style="background: #ef4444; color: white;">4</span>
+                                    Suppression de tâches
+                                </h6>
+                                <ul>
+                                    <li>Modal de confirmation avant suppression</li>
+                                    <li>Affichage du titre de la tâche à supprimer</li>
+                                    <li>Animation de disparition de la carte</li>
+                                    <li>Message de confirmation après suppression</li>
+                                    <li>Suppression définitive de la base de données</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-6 mb-4">
+                        <div class="feature-card">
+                            <h4 class="mb-4">
+                                <i class="bi bi-shield-check text-success me-2"></i>
+                                Fonctionnalités avancées
+                            </h4>
+                            
+                            <div class="mb-4">
+                                <h6 class="fw-bold">
+                                    <i class="bi bi-shield-fill-check text-success me-2"></i>
+                                    Sécurité
+                                </h6>
+                                <ul>
+                                    <li><strong>Protection contre les injections SQL</strong> : <br> Utilisation de requêtes préparées PDO</li>
+                                    <li><strong>Protection contre les attaques XSS</strong> : <br> Échappement avec htmlspecialchars()</li>
+                                    <li><strong>Validation des données</strong> : <br> Côté serveur (PHP) et côté client (JavaScript)</li>
+                                    <li><strong>Nettoyage des entrées</strong> : <br> strip_tags() pour supprimer le HTML</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <h6 class="fw-bold">
+                                    <i class="bi bi-palette-fill text-primary me-2"></i>
+                                    Interface utilisateur
+                                </h6>
+                                <ul>
+                                    <li><strong>Design moderne</strong> : <br> Utilisation de Bootstrap 5.3.0</li>
+                                    <li><strong>Animations fluides</strong> :  <br> Transitions CSS et JavaScript</li>
+                                    <li><strong>Feedback visuel</strong> :  <br> Messages de succès/erreur colorés</li>
+                                    <li><strong>Navigation intuitive</strong> :  <br> Menu sticky et liens clairs</li>
+                                    <li><strong>Icônes expressives</strong> :  <br> Bootstrap Icons pour l'UX</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <h6 class="fw-bold">
+                                    <i class="bi bi-graph-up text-warning me-2"></i>
+                                    Statistiques
+                                </h6>
+                                <ul>
+                                    <li>Compteur de tâches en attente</li>
+                                    <li>Compteur de tâches en cours</li>
+                                    <li>Compteur de tâches terminées</li>
+                                    <li>Affichage dynamique en temps réel</li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h6 class="fw-bold">
+                                    <i class="bi bi-phone text-info me-2"></i>
+                                    Responsive design
+                                </h6>
+                                <ul>
+                                    <li>Adaptation automatique à toutes les tailles d'écran</li>
+                                    <li>Layout optimisé pour mobile, tablette et desktop</li>
+                                    <li>Menu hamburger sur petits écrans</li>
+                                    <li>Cartes empilées sur mobile, grille sur desktop</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="custom-alert alert-info-custom">
+                    <h5>
+                        <i class="bi bi-info-circle-fill me-2"></i>
+                        Système de statuts et priorités
+                    </h5>
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <h6 class="fw-bold">Statuts disponibles :</h6>
+                            <ul class="mb-0">
+                                <li><span class="badge bg-secondary">En attente</span> : <br> Tâche non démarrée</li>
+                                <li><span class="badge bg-primary">En cours</span> : <br> Tâche en cours de réalisation</li>
+                                <li><span class="badge bg-success">Terminée</span> : <br> Tâche complétée</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="fw-bold">Priorités disponibles :</h6>
+                            <ul class="mb-0">
+                                <li><span class="badge" style="background: #6c757d;">Basse</span> : <br> Tâche peu urgente</li>
+                                <li><span class="badge" style="background: #fbbf24;">Moyenne</span> : <br> Tâche priorité normale</li>
+                                <li><span class="badge" style="background: #ef4444;">Haute</span> : <br> Tâche urgente</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section Spécifications -->
+        <section id="specifications" class="content-section">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="section-title">Spécifications techniques</h2>
+                    <p class="section-subtitle">Technologies, outils et bonnes pratiques à utiliser</p>
+                </div>
+                
+                <div class="row mb-5">
+                    <div class="col-12">
+                        <div class="feature-card">
+                            <h4 class="mb-4">
+                                <i class="bi bi-server text-primary me-2"></i>
+                                Stack technique complète
+                            </h4>
+                            
+                            <div class="table-responsive">
+                                <table class="spec-table table">
+                                    <thead>
+                                        <tr>
+                                            <th>Catégorie</th>
+                                            <th>Technologie</th>
+                                            <th>Version</th>
+                                            <th>Utilisation</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Backend</strong></td>
+                                            <td>PHP</td>
+                                            <td>8.0+</td>
+                                            <td>Langage serveur, POO, MVC</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Base de données</strong></td>
+                                            <td>MySQL</td>
+                                            <td>8.0+</td>
+                                            <td>Stockage relationnel</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Abstraction BDD</strong></td>
+                                            <td>PDO</td>
+                                            <td>Natif PHP</td>
+                                            <td>Requêtes préparées sécurisées</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Frontend</strong></td>
+                                            <td>HTML5</td>
+                                            <td>Standard</td>
+                                            <td>Structure sémantique</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Framework CSS</strong></td>
+                                            <td>Bootstrap</td>
+                                            <td>5.3.0</td>
+                                            <td>Design responsive et composants</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Icônes</strong></td>
+                                            <td>Bootstrap Icons</td>
+                                            <td>1.10.5</td>
+                                            <td>Icônes vectorielles</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>JavaScript</strong></td>
+                                            <td>Vanilla JS</td>
+                                            <td>ES6+</td>
+                                            <td>Interactivité, animations, validation</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Polices</strong></td>
+                                            <td>Google Fonts</td>
+                                            <td>-</td>
+                                            <td>Typography professionnelle</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Serveur local</strong></td>
+                                            <td>XAMPP / WAMP / MAMP</td>
+                                            <td>Dernière</td>
+                                            <td>Environnement de développement</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mb-5">
+                    <div class="col-lg-6 mb-4">
+                        <div class="feature-card">
+                            <h4 class="mb-4">
+                                <i class="bi bi-database-fill text-danger me-2"></i>
+                                Structure de la base de données
+                            </h4>
+                            
+                            <h6 class="fw-bold mb-3">Table : <code>tasks</code></h6>
+                            
+                            <div class="code-block" data-lang="SQL">
+                                
+<span class="code-line">CREATE TABLE tasks (</span>
+<span class="code-line">    id INT AUTO_INCREMENT PRIMARY KEY,</span>
+<span class="code-line">    title VARCHAR(255) NOT NULL,</span>
+<span class="code-line">    description TEXT,</span>
+<span class="code-line">    status ENUM('pending', 'in_progress', 'completed')</span>
+<span class="code-line">           DEFAULT 'pending',</span>
+<span class="code-line">    priority ENUM('low', 'medium', 'high')</span>
+<span class="code-line">             DEFAULT 'medium',</span>
+<span class="code-line">    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,</span>
+<span class="code-line">    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP</span>
+<span class="code-line">               ON UPDATE CURRENT_TIMESTAMP</span>
+<span class="code-line">) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;</span>
+                                
+                            </div>
+                            
+                            <div class="table-responsive mt-3">
+                                <table class="table table-sm table-bordered">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Champ</th>
+                                            <th>Type</th>
+                                            <th>Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><code>id</code></td>
+                                            <td>INT</td>
+                                            <td>Clé primaire auto-incrémentée</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>title</code></td>
+                                            <td>VARCHAR(255)</td>
+                                            <td>Titre de la tâche (obligatoire)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>description</code></td>
+                                            <td>TEXT</td>
+                                            <td>Description détaillée (optionnel)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>status</code></td>
+                                            <td>ENUM</td>
+                                            <td>Statut : pending, in_progress, completed</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>priority</code></td>
+                                            <td>ENUM</td>
+                                            <td>Priorité : low, medium, high</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>created_at</code></td>
+                                            <td>TIMESTAMP</td>
+                                            <td>Date de création automatique</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>updated_at</code></td>
+                                            <td>TIMESTAMP</td>
+                                            <td>Date de modification automatique</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-6 mb-4">
+                        <div class="feature-card">
+                            <h4 class="mb-4">
+                                <i class="bi bi-code-slash text-warning me-2"></i>
+                                Configuration requise
+                            </h4>
+                            
+                            <div class="mb-4">
+                                <h6 class="fw-bold">
+                                    <i class="bi bi-laptop text-primary me-2"></i>
+                                    Environnement de développement
+                                </h6>
+                                <ul>
+                                    <li><strong>Serveur web</strong> : Apache 2.4+ ou Nginx</li>
+                                    <li><strong>PHP</strong> : Version 8.0 minimum (8.1+ recommandé)</li>
+                                    <li><strong>MySQL</strong> : Version 8.0+ ou MariaDB 10.5+</li>
+                                    <li><strong>Extensions PHP</strong> : PDO, pdo_mysql, mbstring</li>
+                                    <li><strong>Éditeur</strong> : VS Code, PHPStorm, Sublime Text</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <h6 class="fw-bold">
+                                    <i class="bi bi-tools text-success me-2"></i>
+                                    Outils recommandés
+                                </h6>
+                                <ul>
+                                    <li><strong>Serveur local</strong> : XAMPP, WAMP, MAMP ou Laragon</li>
+                                    <li><strong>Client MySQL</strong> : phpMyAdmin, MySQL Workbench, HeidiSQL</li>
+                                    <li><strong>Débogage</strong> : Xdebug pour PHP</li>
+                                    <li><strong>Navigateurs</strong> : Chrome DevTools, Firefox Developer</li>
+                                    <li><strong>Gestionnaire de versions</strong> : Git</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <h6 class="fw-bold">
+                                    <i class="bi bi-file-earmark-code text-info me-2"></i>
+                                    Extensions VS Code utiles
+                                </h6>
+                                <ul>
+                                    <li>PHP Intelephense</li>
+                                    <li>PHP Debug</li>
+                                    <li>Bootstrap 5 Quick Snippets</li>
+                                    <li>Auto Rename Tag</li>
+                                    <li>Prettier - Code formatter</li>
+                                    <li>GitLens</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="custom-alert alert-warning-custom">
+                                <h6>
+                                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                                    Prérequis
+                                </h6>
+                                <p class="mb-0">
+                                    Assurez-vous d'avoir activé les extensions PHP <code>pdo</code> et <code>pdo_mysql</code> dans votre fichier <code>php.ini</code>. <br> Sur XAMPP/WAMP, elles sont généralement activées par défaut.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-12">
+                        <div class="feature-card">
+                            <h4 class="mb-4 text-center">
+                                <i class="bi bi-shield-check text-success me-2"></i>
+                                Bonnes pratiques et sécurité
+                            </h4>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <h6 class="fw-bold text-primary">
+                                        <i class="bi bi-check-circle me-2"></i>
+                                        Code propre
+                                    </h6>
+                                    <ul>
+                                        <li>Respecter les conventions de nommage PSR (PHP Standards Recommendations: camelCase, PascalCase)</li>
+                                        <li>Commenter le code de manière pertinente</li>
+                                        <li>Indentation cohérente (4 espaces ou 1 tab)</li>
+                                        <li>Une classe par fichier</li>
+                                        <li>Fonctions courtes et spécialisées</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <h6 class="fw-bold text-danger">
+                                        <i class="bi bi-shield-fill-check me-2"></i>
+                                        Sécurité Web
+                                    </h6>
+                                    <ul>
+                                        <li><strong>Requêtes préparées PDO</strong> : Toujours utiliser bindParam()</li>
+                                        <li><strong>Échappement HTML</strong> : htmlspecialchars() pour toute sortie</li>
+                                        <li><strong>Validation</strong> : Valider côté serveur ET côté client</li>
+                                        <li><strong>Nettoyage</strong> : strip_tags() pour supprimer le HTML</li>
+                                        <li><strong>HTTPS</strong> : Utiliser SSL en production</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <h6 class="fw-bold text-success">
+                                        <i class="bi bi-database-fill-check me-2"></i>
+                                        Base de données
+                                    </h6>
+                                    <ul>
+                                        <li>Utiliser des transactions pour les opérations critiques</li>
+                                        <li>Indexer les colonnes recherchées fréquemment</li>
+                                        <li>Utiliser UTF-8 (utf8mb4) pour le support Unicode complet</li>
+                                        <li>Créer des sauvegardes régulières</li>
+                                        <li>Ne jamais stocker de mots de passe en clair</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <h6 class="fw-bold text-warning">
+                                        <i class="bi bi-speedometer2 me-2"></i>
+                                        Performance
+                                    </h6>
+                                    <ul>
+                                        <li>Optimiser les requêtes SQL (éviter SELECT *)</li>
+                                        <li>Utiliser le cache pour les données fréquemment consultées</li>
+                                        <li>Minifier CSS et JavaScript en production</li>
+                                        <li>Compresser les images</li>
+                                        <li>Utiliser un CDN pour les librairies externes</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section Étapes -->
+        <section id="etapes" class="content-section bg-light">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="section-title">Plan de développement</h2>
+                    <p class="section-subtitle">Méthodologie étape par étape pour réussir votre projet</p>
+                </div>
+                
+                <div class="timeline">
+                    <!-- Étape 1 -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="bi bi-1-circle-fill"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4 class="mb-3">
+                                <span class="custom-badge badge-primary-custom me-2">Étape 1</span>
+                                Configuration de l'environnement
+                            </h4>
+                            <p><strong>Durée estimée :</strong> 1-2 heures</p>
+                            <ul>
+                                <li>Installer XAMPP/WAMP/MAMP sur votre machine</li>
+                                <li>Vérifier que PHP 8.0+ et MySQL fonctionnent correctement</li>
+                                <li>Créer le dossier du projet dans htdocs/www</li>
+                                <li>Configurer VS Code avec les extensions recommandées</li>
+                                <li>Tester l'accès à phpMyAdmin</li>
+                            </ul>
+                            <div class="custom-alert alert-info-custom mt-3">
+                                <small>
+                                    <i class="bi bi-info-circle me-1"></i>
+                                    Testez votre installation en créant un fichier <code>test.php</code> avec <code>&lt;?php phpinfo(); ?&gt;</code>
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Étape 2 -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="bi bi-2-circle-fill"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4 class="mb-3">
+                                <span class="custom-badge badge-primary-custom me-2">Étape 2</span>
+                                Création de la Base de Données
+                            </h4>
+                            <p><strong>Durée estimée :</strong> 30 minutes - 1 heure</p>
+                            <ul>
+                                <li>Ouvrir phpMyAdmin (http://localhost/phpmyadmin)</li>
+                                <li>Créer une nouvelle base de données nommée <code>salon_tasks</code></li>
+                                <li>Définir le charset : <code>utf8mb4_unicode_ci</code></li>
+                                <li>Créer la table <code>tasks</code> avec tous les champs</li>
+                                <li>Insérer 3-4 tâches de démonstration</li>
+                                <li>Exporter le script SQL dans <code>database.sql</code></li>
+                            </ul>
+                            <div class="code-block mt-3" data-lang="SQL">
+<span class="code-line">-- Exemple de tâche de test</span>
+<span class="code-line">INSERT INTO tasks (title, description, status, priority)</span>
+<span class="code-line">VALUES ('Préparer les produits', 'Vérifier le stock',</span>
+<span class="code-line">        'pending', 'high');</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Étape 3 -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="bi bi-3-circle-fill"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4 class="mb-3">
+                                <span class="custom-badge badge-primary-custom me-2">Étape 3</span>
+                                Structure des Dossiers
+                            </h4>
+                            <p><strong>Durée estimée :</strong> 15-30 minutes</p>
+                            <ul>
+                                <li>Créer la structure MVC complète (config, controllers, models, views, assets)</li>
+                                <li>Organiser les sous-dossiers (views/layout, views/tasks, assets/css, assets/js)</li>
+                                <li>Créer les fichiers vides : database.php, TaskController.php, Task.php</li>
+                                <li>Créer les vues : header.php, footer.php, index.php, create.php, edit.php</li>
+                                <li>Créer style.css et script.js</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Étape 4 -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="bi bi-4-circle-fill"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4 class="mb-3">
+                                <span class="custom-badge badge-success-custom me-2">Étape 4</span>
+                                Connexion à la Base de Données
+                            </h4>
+                            <p><strong>Durée estimée :</strong> 1 heure</p>
+                            <ul>
+                                <li>Créer la classe <code>Database</code> dans config/database.php</li>
+                                <li>Implémenter la méthode <code>connect()</code> avec PDO</li>
+                                <li>Configurer les paramètres : host, dbname, username, password</li>
+                                <li>Gérer les exceptions PDO avec try/catch</li>
+                                <li>Définir les options PDO (mode d'erreur, fetch mode)</li>
+                                <li>Tester la connexion</li>
+                            </ul>
+                            <div class="code-block mt-3" data-lang="PHP">
+<span class="code-line">// Exemple de configuration PDO</span>
+<span class="code-line">$options = [</span>
+<span class="code-line">    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,</span>
+<span class="code-line">    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC</span>
+<span class="code-line">];</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Étape 5 -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="bi bi-5-circle-fill"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4 class="mb-3">
+                                <span class="custom-badge badge-success-custom me-2">Étape 5</span>
+                                Modèle Task (CRUD)
+                            </h4>
+                            <p><strong>Durée estimée :</strong> 2-3 heures</p>
+                            <ul>
+                                <li>Créer la classe <code>Task</code> dans models/Task.php</li>
+                                <li>Déclarer les propriétés (id, title, description, status, priority, dates)</li>
+                                <li>Implémenter le constructeur recevant la connexion PDO</li>
+                                <li>Créer la méthode <code>getAll()</code> : SELECT toutes les tâches</li>
+                                <li>Créer la méthode <code>getById()</code> : SELECT une tâche par ID</li>
+                                <li>Créer la méthode <code>create()</code> : INSERT nouvelle tâche</li>
+                                <li>Créer la méthode <code>update()</code> : UPDATE tâche existante</li>
+                                <li>Créer la méthode <code>delete()</code> : DELETE tâche</li>
+                                <li>Appliquer la sécurité : requêtes préparées, bindParam(), htmlspecialchars()</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Étape 6 -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="bi bi-6-circle-fill"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4 class="mb-3">
+                                <span class="custom-badge badge-warning-custom me-2">Étape 6</span>
+                                Contrôleur TaskController
+                            </h4>
+                            <p><strong>Durée estimée :</strong> 2-3 heures</p>
+                            <ul>
+                                <li>Créer la classe <code>TaskController</code></li>
+                                <li>Implémenter le constructeur : initialiser Database et Task</li>
+                                <li>Méthode <code>index()</code> : récupérer toutes les tâches et charger la vue</li>
+                                <li>Méthode <code>create()</code> : afficher le formulaire de création</li>
+                                <li>Méthode <code>store()</code> : traiter POST et insérer en BDD</li>
+                                <li>Méthode <code>edit($id)</code> : récupérer la tâche et afficher le formulaire</li>
+                                <li>Méthode <code>update()</code> : traiter POST et mettre à jour en BDD</li>
+                                <li>Méthode <code>delete($id)</code> : supprimer la tâche</li>
+                                <li>Ajouter les redirections avec messages de confirmation</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Étape 7 -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="bi bi-7-circle-fill"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4 class="mb-3">
+                                <span class="custom-badge badge-warning-custom me-2">Étape 7</span>
+                                Routeur (index.php principal)
+                            </h4>
+                            <p><strong>Durée estimée :</strong> 1 heure</p>
+                            <ul>
+                                <li>Créer le fichier <code>index.php</code> à la racine</li>
+                                <li>Inclure TaskController.php</li>
+                                <li>Instancier le contrôleur</li>
+                                <li>Récupérer les paramètres GET : action et id</li>
+                                <li>Implémenter le switch/case pour router les actions</li>
+                                <li>Gérer : index, create, store, edit, update, delete</li>
+                                <li>Définir 'index' comme action par défaut</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Étape 8 -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="bi bi-8-circle-fill"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4 class="mb-3">
+                                <span class="custom-badge badge-primary-custom me-2">Étape 8</span>
+                                Vues - Header & Footer
+                            </h4>
+                            <p><strong>Durée estimée :</strong> 1-2 heures</p>
+                            <ul>
+                                <li>Créer <code>views/layout/header.php</code></li>
+                                <li>Ajouter doctype, head, méta-tags SEO</li>
+                                <li>Inclure Bootstrap 5.3.0 CSS via CDN</li>
+                                <li>Inclure Bootstrap Icons</li>
+                                <li>Inclure Google Fonts (Poppins, Playfair Display)</li>
+                                <li>Créer la navbar sticky avec logo et menu</li>
+                                <li>Créer <code>views/layout/footer.php</code></li>
+                                <li>Ajouter footer avec copyright et informations</li>
+                                <li>Inclure Bootstrap JS bundle</li>
+                                <li>Inclure script.js personnalisé</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Étape 9 -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="bi bi-9-circle-fill"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4 class="mb-3">
+                                <span class="custom-badge badge-primary-custom me-2">Étape 9</span>
+                                Vue Liste des Tâches (READ)
+                            </h4>
+                            <p><strong>Durée estimée :</strong> 2-3 heures</p>
+                            <ul>
+                                <li>Créer <code>views/tasks/index.php</code></li>
+                                <li>Inclure header et footer</li>
+                                <li>Afficher les messages de succès/erreur depuis $_GET</li>
+                                <li>Créer la section statistiques (compteurs par statut)</li>
+                                <li>Boucle foreach pour afficher les tâches en cartes</li>
+                                <li>Utiliser Bootstrap cards avec classes personnalisées</li>
+                                <li>Afficher badges colorés selon priorité et statut</li>
+                                <li>Ajouter boutons "Modifier" et "Supprimer"</li>
+                                <li>Gérer le cas "aucune tâche" avec message d'accueil</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Étape 10 -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="bi bi-plus-circle-fill"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4 class="mb-3">
+                                <span class="custom-badge badge-success-custom me-2">Étape 10</span>
+                                Vue Création (CREATE)
+                            </h4>
+                            <p><strong>Durée estimée :</strong> 1-2 heures</p>
+                            <ul>
+                                <li>Créer <code>views/tasks/create.php</code></li>
+                                <li>Créer le formulaire avec action="index.php?action=store"</li>
+                                <li>Méthode POST</li>
+                                <li>Champ titre (input text, required)</li>
+                                <li>Champ description (textarea)</li>
+                                <li>Select statut (3 options : pending, in_progress, completed)</li>
+                                <li>Select priorité (3 options : low, medium, high)</li>
+                                <li>Boutons Annuler et Créer</li>
+                                <li>Ajouter classe Bootstrap "needs-validation"</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Étape 11 -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="bi bi-pencil-fill"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4 class="mb-3">
+                                <span class="custom-badge badge-warning-custom me-2">Étape 11</span>
+                                Vue Modification (UPDATE)
+                            </h4>
+                            <p><strong>Durée estimée :</strong> 1-2 heures</p>
+                            <ul>
+                                <li>Créer <code>views/tasks/edit.php</code></li>
+                                <li>Créer formulaire similaire à create.php</li>
+                                <li>Action="index.php?action=update", méthode POST</li>
+                                <li>Ajouter input hidden pour l'ID</li>
+                                <li>Pré-remplir tous les champs avec les valeurs de $this->task</li>
+                                <li>Utiliser htmlspecialchars() pour sécuriser l'affichage</li>
+                                <li>Pré-sélectionner les options des selects avec selected</li>
+                                <li>Afficher les dates de création et modification</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Étape 12 -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="bi bi-palette-fill"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4 class="mb-3">
+                                <span class="custom-badge badge-primary-custom me-2">Étape 12</span>
+                                CSS Personnalisé
+                            </h4>
+                            <p><strong>Durée estimée :</strong> 2-3 heures</p>
+                            <ul>
+                                <li>Créer <code>assets/css/style.css</code></li>
+                                <li>Définir les variables CSS (couleurs, espacements)</li>
+                                <li>Styliser la navbar (gradient, sticky)</li>
+                                <li>Créer les styles des cartes de tâches</li>
+                                <li>Styliser les badges de priorité (couleurs différentes)</li>
+                                <li>Styliser les badges de statut</li>
+                                <li>Ajouter les effets hover (transform, shadow)</li>
+                                <li>Créer les styles pour les cartes de statistiques</li>
+                                <li>Ajouter animations CSS (fade-in, slide-in)</li>
+                                <li>Responsive design : media queries pour mobile</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Étape 13 -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="bi bi-filetype-js"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4 class="mb-3">
+                                <span class="custom-badge badge-warning-custom me-2">Étape 13</span>
+                                JavaScript Interactif
+                            </h4>
+                            <p><strong>Durée estimée :</strong> 2-3 heures</p>
+                            <ul>
+                                <li>Créer <code>assets/js/script.js</code></li>
+                                <li>Initialiser les tooltips Bootstrap</li>
+                                <li>Implémenter la validation de formulaire côté client</li>
+                                <li>Créer la fonction <code>confirmDelete(id, title)</code></li>
+                                <li>Générer un modal Bootstrap dynamique</li>
+                                <li>Ajouter animation lors de la suppression</li>
+                                <li>Auto-masquer les alertes après 5 secondes</li>
+                                <li>Animer l'apparition des cartes au chargement</li>
+                                <li>Changer la couleur du select priorité dynamiquement</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Étape 14 -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="bi bi-bug-fill"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4 class="mb-3">
+                                <span class="custom-badge badge-danger me-2">Étape 14</span>
+                                Tests et Débogage
+                            </h4>
+                            <p><strong>Durée estimée :</strong> 2-3 heures</p>
+                            <ul>
+                                <li><strong>Tester la création</strong> : vérifier insertion BDD et message succès</li>
+                                <li><strong>Tester la lecture</strong> : affichage correct de toutes les tâches</li>
+                                <li><strong>Tester la modification</strong> : vérifier update BDD et pré-remplissage</li>
+                                <li><strong>Tester la suppression</strong> : modal, animation, suppression BDD</li>
+                                <li><strong>Tester la validation</strong> : formulaires vides, champs obligatoires</li>
+                                <li><strong>Tester la sécurité</strong> : injections SQL, XSS</li>
+                                <li><strong>Tester responsive</strong> : mobile, tablette, desktop</li>
+                                <li><strong>Vérifier console</strong> : pas d'erreurs JavaScript</li>
+                                <li>Corriger tous les bugs détectés</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Étape 15 -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="bi bi-file-text-fill"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4 class="mb-3">
+                                <span class="custom-badge badge-info me-2">Étape 15</span>
+                                Documentation
+                            </h4>
+                            <p><strong>Durée estimée :</strong> 1-2 heures</p>
+                            <ul>
+                                <li>Créer un fichier <code>README.md</code></li>
+                                <li>Documenter le projet : description, fonctionnalités</li>
+                                <li>Expliquer l'installation et la configuration</li>
+                                <li>Lister les prérequis et dépendances</li>
+                                <li>Ajouter des captures d'écran</li>
+                                <li>Documenter la structure des dossiers</li>
+                                <li>Expliquer l'architecture MVC</li>
+                                <li>Ajouter les crédits et licences</li>
+                                <li>Commenter abondamment le code si ce n'est pas déjà fait</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="custom-alert alert-success-custom mt-5">
+                    <h5 class="text-center">
+                        <i class="bi bi-trophy-fill me-2"></i>
+                        Durée Totale Estimée : 25-35 heures
+                    </h5>
+                    <p class="text-center mb-0">
+                        Prenez votre temps, testez régulièrement et n'hésitez pas à consulter la documentation officielle de PHP, MySQL et Bootstrap !
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section Conclusion -->
+        <section id="conclusion" class="content-section">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="section-title">Conclusion & Perspectives</h2>
+                    <p class="section-subtitle">Félicitations et pistes pour aller plus loin !</p>
+                </div>
+                
+                <div class="row mb-5">
+                    <div class="col-lg-8 mx-auto">
+                        <div class="feature-card text-center">
+                            <div class="feature-icon mx-auto" style="width: 100px; height: 100px; font-size: 3rem; background: var(--gradient-4);">
+                                <i class="bi bi-trophy-fill"></i>
+                            </div>
+                            <h3 class="mt-4 mb-4">Félicitations, Développeur ! 🎉</h3>
+                            <p class="lead mb-4">
+                                Si vous êtes arrivé jusqu'ici et que vous avez terminé votre application de gestion de tâches, vous avez accompli quelque chose de remarquable. Vous avez non seulement <strong>créé une application web fonctionnelle de A à Z</strong>, mais vous avez également développé des compétences solides en développement full-stack.
+                            </p>
+                            
+                            <div class="row text-start mt-4">
+                                <div class="col-md-6 mb-3">
+                                    <h5>
+                                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                        Ce que vous maîtrisez maintenant :
+                                    </h5>
+                                    <ul>
+                                        <li>Architecture MVC professionnelle</li>
+                                        <li>Programmation Orientée Objet en PHP</li>
+                                        <li>Gestion sécurisée de base de données avec PDO</li>
+                                        <li>Création d'interfaces modernes avec Bootstrap</li>
+                                        <li>Développement d'interactions JavaScript</li>
+                                        <li>Sécurisation d'applications web</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <h5>
+                                        <i class="bi bi-star-fill text-warning me-2"></i>
+                                        Compétences professionnelles :
+                                    </h5>
+                                    <ul>
+                                        <li>Analyse et compréhension d'un cahier des charges</li>
+                                        <li>Structuration et organisation du code</li>
+                                        <li>Résolution autonome de problèmes</li>
+                                        <li>Documentation de projet</li>
+                                        <li>Respect des bonnes pratiques de développement</li>
+                                        <li>Création d'un portfolio professionnel</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mb-5">
+                    <div class="col-12">
+                        <h3 class="text-center mb-4">
+                            <i class="bi bi-rocket-takeoff-fill text-primary me-2"></i>
+                            Pistes d'Améliorations et Extensions
+                        </h3>
+                        <p class="text-center text-muted mb-5">
+                            Envie d'aller plus loin ? Voici des fonctionnalités avancées pour transformer votre application en un outil encore plus puissant !
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <!-- Authentification -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="feature-card">
+                            <div class="feature-icon" style="background: var(--gradient-1);">
+                                <i class="bi bi-person-lock"></i>
+                            </div>
+                            <h5 class="feature-title">Système d'Authentification</h5>
+                            <p class="feature-description">
+                                <strong>Niveau : Intermédiaire</strong>
+                            </p>
+                            <ul class="small">
+                                <li>Créer une table <code>users</code> dans la BDD</li>
+                                <li>Page d'inscription avec validation</li>
+                                <li>Page de connexion avec sessions PHP</li>
+                                <li>Hachage des mots de passe avec <code>password_hash()</code></li>
+                                <li>Middleware pour protéger les routes</li>
+                                <li>Page de profil utilisateur</li>
+                                <li>Système de "Se souvenir de moi"</li>
+                            </ul>
+                            <span class="custom-badge badge-warning-custom">+10h</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Gestion Multi-utilisateurs -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="feature-card">
+                            <div class="feature-icon" style="background: var(--gradient-2);">
+                                <i class="bi bi-people-fill"></i>
+                            </div>
+                            <h5 class="feature-title">Multi-utilisateurs</h5>
+                            <p class="feature-description">
+                                <strong>Niveau : Intermédiaire+</strong>
+                            </p>
+                            <ul class="small">
+                                <li>Ajouter colonne <code>user_id</code> à la table tasks</li>
+                                <li>Chaque utilisateur voit uniquement ses tâches</li>
+                                <li>Système de rôles (admin, employé, manager)</li>
+                                <li>Gestion des permissions par rôle</li>
+                                <li>Assignation de tâches à d'autres utilisateurs</li>
+                                <li>Dashboard administrateur</li>
+                            </ul>
+                            <span class="custom-badge badge-warning-custom">+15h</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Recherche et Filtres -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="feature-card">
+                            <div class="feature-icon" style="background: var(--gradient-3);">
+                                <i class="bi bi-search"></i>
+                            </div>
+                            <h5 class="feature-title">Recherche Avancée</h5>
+                            <p class="feature-description">
+                                <strong>Niveau : Facile-Intermédiaire</strong>
+                            </p>
+                            <ul class="small">
+                                <li>Barre de recherche dans le titre/description</li>
+                                <li>Filtres par statut (dropdown)</li>
+                                <li>Filtres par priorité</li>
+                                <li>Tri par date (création, modification)</li>
+                                <li>Tri par priorité</li>
+                                <li>Recherche en temps réel avec AJAX</li>
+                                <li>Pagination des résultats</li>
+                            </ul>
+                            <span class="custom-badge badge-success-custom">+5h</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Catégories -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="feature-card">
+                            <div class="feature-icon" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                                <i class="bi bi-tags-fill"></i>
+                            </div>
+                            <h5 class="feature-title">Catégories et Tags</h5>
+                            <p class="feature-description">
+                                <strong>Niveau : Intermédiaire</strong>
+                            </p>
+                            <ul class="small">
+                                <li>Créer table <code>categories</code></li>
+                                <li>Relation many-to-one entre tasks et categories</li>
+                                <li>CRUD complet pour les catégories</li>
+                                <li>Filtrage par catégorie</li>
+                                <li>Badges colorés par catégorie</li>
+                                <li>Statistiques par catégorie</li>
+                            </ul>
+                            <span class="custom-badge badge-primary-custom">+8h</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Dates d'échéance -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="feature-card">
+                            <div class="feature-icon" style="background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);">
+                                <i class="bi bi-calendar-event"></i>
+                            </div>
+                            <h5 class="feature-title">Dates d'Échéance</h5>
+                            <p class="feature-description">
+                                <strong>Niveau : Facile</strong>
+                            </p>
+                            <ul class="small">
+                                <li>Ajouter colonne <code>due_date</code></li>
+                                <li>Champ date dans les formulaires</li>
+                                <li>Affichage du temps restant</li>
+                                <li>Badge "En retard" si date dépassée</li>
+                                <li>Tri par date d'échéance</li>
+                                <li>Notifications tâches en retard</li>
+                            </ul>
+                            <span class="custom-badge badge-success-custom">+4h</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Commentaires -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="feature-card">
+                            <div class="feature-icon" style="background: linear-gradient(135deg, #fee140 0%, #fa709a 100%);">
+                                <i class="bi bi-chat-dots-fill"></i>
+                            </div>
+                            <h5 class="feature-title">Système de Commentaires</h5>
+                            <p class="feature-description">
+                                <strong>Niveau : Intermédiaire</strong>
+                            </p>
+                            <ul class="small">
+                                <li>Créer table <code>comments</code></li>
+                                <li>Relation one-to-many avec tasks</li>
+                                <li>Ajouter des commentaires sur les tâches</li>
+                                <li>Afficher historique des commentaires</li>
+                                <li>Modifier/Supprimer ses commentaires</li>
+                                <li>Notifications de nouveaux commentaires</li>
+                            </ul>
+                            <span class="custom-badge badge-primary-custom">+10h</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Upload fichiers -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="feature-card">
+                            <div class="feature-icon" style="background: var(--gradient-4);">
+                                <i class="bi bi-file-earmark-arrow-up"></i>
+                            </div>
+                            <h5 class="feature-title">Upload de Fichiers</h5>
+                            <p class="feature-description">
+                                <strong>Niveau : Intermédiaire+</strong>
+                            </p>
+                            <ul class="small">
+                                <li>Ajouter colonne <code>attachment</code></li>
+                                <li>Upload d'images et documents</li>
+                                <li>Validation type MIME et taille</li>
+                                <li>Stockage sécurisé des fichiers</li>
+                                <li>Affichage aperçu images</li>
+                                <li>Téléchargement des fichiers joints</li>
+                                <li>Galerie d'images par tâche</li>
+                            </ul>
+                            <span class="custom-badge badge-warning-custom">+12h</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Notifications -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="feature-card">
+                            <div class="feature-icon" style="background: var(--gradient-2);">
+                                <i class="bi bi-bell-fill"></i>
+                            </div>
+                            <h5 class="feature-title">Notifications Email</h5>
+                            <p class="feature-description">
+                                <strong>Niveau : Avancé</strong>
+                            </p>
+                            <ul class="small">
+                                <li>Intégrer PHPMailer ou Swift Mailer</li>
+                                <li>Email à la création d'une tâche</li>
+                                <li>Rappel tâche bientôt due</li>
+                                <li>Notification assignation tâche</li>
+                                <li>Templates HTML pour les emails</li>
+                                <li>Paramètres de notification par utilisateur</li>
+                            </ul>
+                            <span class="custom-badge badge-danger">+15h</span>
+                        </div>
+                    </div>
+                    
+                    <!-- API REST -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="feature-card">
+                            <div class="feature-icon" style="background: var(--gradient-1);">
+                                <i class="bi bi-cloud-arrow-up"></i>
+                            </div>
+                            <h5 class="feature-title">API REST</h5>
+                            <p class="feature-description">
+                                <strong>Niveau : Avancé</strong>
+                            </p>
+                            <ul class="small">
+                                <li>Créer endpoints RESTful (/api/tasks)</li>
+                                <li>Méthodes HTTP : GET, POST, PUT, DELETE</li>
+                                <li>Retour JSON pour toutes les réponses</li>
+                                <li>Authentification par token JWT</li>
+                                <li>Documentation Swagger/OpenAPI</li>
+                                <li>Gestion des erreurs HTTP (404, 401, 500)</li>
+                                <li>Frontend SPA avec fetch API</li>
+                            </ul>
+                            <span class="custom-badge badge-danger">+20h</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Statistiques -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="feature-card">
+                            <div class="feature-icon" style="background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);">
+                                <i class="bi bi-bar-chart-fill"></i>
+                            </div>
+                            <h5 class="feature-title">Dashboard Avancé</h5>
+                            <p class="feature-description">
+                                <strong>Niveau : Intermédiaire+</strong>
+                            </p>
+                            <ul class="small">
+                                <li>Graphiques Chart.js ou ApexCharts</li>
+                                <li>Évolution des tâches dans le temps</li>
+                                <li>Taux de complétion</li>
+                                <li>Productivité par utilisateur</li>
+                                <li>Statistiques par catégorie/priorité</li>
+                                <li>Export PDF/Excel des rapports</li>
+                            </ul>
+                            <span class="custom-badge badge-warning-custom">+12h</span>
+                        </div>
+                    </div>
+                    
+                    <!-- PWA -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="feature-card">
+                            <div class="feature-icon" style="background: var(--gradient-3);">
+                                <i class="bi bi-phone-fill"></i>
+                            </div>
+                            <h5 class="feature-title">Progressive Web App</h5>
+                            <p class="feature-description">
+                                <strong>Niveau : Avancé</strong>
+                            </p>
+                            <ul class="small">
+                                <li>Créer manifest.json</li>
+                                <li>Service Worker pour offline</li>
+                                <li>Installation sur écran d'accueil</li>
+                                <li>Synchronisation en arrière-plan</li>
+                                <li>Push notifications</li>
+                                <li>Mode hors ligne avec cache</li>
+                            </ul>
+                            <span class="custom-badge badge-danger">+15h</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Drag and Drop -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="feature-card">
+                            <div class="feature-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                                <i class="bi bi-hand-index-thumb"></i>
+                            </div>
+                            <h5 class="feature-title">Vue Kanban</h5>
+                            <p class="feature-description">
+                                <strong>Niveau : Avancé</strong>
+                            </p>
+                            <ul class="small">
+                                <li>Vue par colonnes (À faire, En cours, Terminé)</li>
+                                <li>Drag & Drop entre colonnes</li>
+                                <li>Mise à jour statut automatique</li>
+                                <li>Animation fluide des déplacements</li>
+                                <li>Sauvegarde position via AJAX</li>
+                                <li>Utiliser SortableJS ou DragDropTouch</li>
+                            </ul>
+                            <span class="custom-badge badge-danger">+18h</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mt-5">
+                    <div class="col-lg-10 mx-auto">
+                        <div class="feature-card">
+                            <h4 class="text-center mb-4">
+                                <i class="bi bi-lightbulb-fill text-warning me-2"></i>
+                                Conseils pour Continuer à Progresser
+                            </h4>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <h6 class="fw-bold">
+                                        <i class="bi bi-book text-primary me-2"></i>
+                                        Ressources d'Apprentissage
+                                    </h6>
+                                    <ul>
+                                        <li><strong>Documentation officielle</strong> : PHP.net, MySQL.com, Bootstrap</li>
+                                        <li><strong>Tutoriels vidéo</strong> : Grafikart, Traversy Media, Net Ninja</li>
+                                        <li><strong>Cours en ligne</strong> : OpenClassrooms, Udemy, freeCodeCamp</li>
+                                        <li><strong>Livres</strong> : "PHP Objects, Patterns, and Practice", "Clean Code"</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <h6 class="fw-bold">
+                                        <i class="bi bi-code-square text-success me-2"></i>
+                                        Pratique et Projets
+                                    </h6>
+                                    <ul>
+                                        <li><strong>Créez d'autres projets</strong> : blog, e-commerce, forum</li>
+                                        <li><strong>Contribuez à l'open source</strong> : GitHub, GitLab</li>
+                                        <li><strong>Participez à des hackathons</strong></li>
+                                        <li><strong>Pratiquez sur CodeWars, LeetCode</strong></li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <h6 class="fw-bold">
+                                        <i class="bi bi-people text-info me-2"></i>
+                                        Communauté
+                                    </h6>
+                                    <ul>
+                                        <li><strong>Rejoignez des communautés</strong> : Stack Overflow, Reddit r/PHP</li>
+                                        <li><strong>Participez à des meetups</strong> : groupes locaux de développeurs</li>
+                                        <li><strong>Suivez des développeurs</strong> : Twitter, Dev.to, Medium</li>
+                                        <li><strong>Partagez vos connaissances</strong> : écrivez des articles, tutoriels</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <h6 class="fw-bold">
+                                        <i class="bi bi-graph-up-arrow text-warning me-2"></i>
+                                        Évolution Professionnelle
+                                    </h6>
+                                    <ul>
+                                        <li><strong>Portfolio en ligne</strong> : créez un site présentant vos projets</li>
+                                        <li><strong>LinkedIn actif</strong> : partagez votre progression</li>
+                                        <li><strong>Stage ou alternance</strong> : gagnez de l'expérience</li>
+                                        <li><strong>Certifications</strong> : validez vos compétences officiellement</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-5">
+                    <div class="custom-alert alert-success-custom">
+                        <h4 class="mb-3">
+                            <i class="bi bi-heart-fill text-danger me-2"></i>
+                            Message Final
+                        </h4>
+                        <p class="lead mb-3">
+                            Le développement web est un voyage d'apprentissage continu. Chaque ligne de code que vous écrivez vous rapproche de vos objectifs professionnels. <strong>N'abandonnez jamais</strong>, même face aux bugs les plus tenaces !
+                        </p>
+                        <p class="mb-4">
+                            Ce projet est une étape importante de votre formation DWWM chez <strong>MODE 83</strong>. Vous avez maintenant les bases solides pour construire des applications web professionnelles et évolutives.
+                        </p>
+                        <p class="fw-bold mb-0">
+                            <i class="bi bi-star-fill text-warning me-2"></i>
+                            Bonne chance pour la suite de votre parcours de développeur !
+                            <i class="bi bi-star-fill text-warning ms-2"></i>
+                        </p>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <button class="btn btn-gradient btn-lg me-2" onclick="window.print()">
+                            <i class="bi bi-printer me-2"></i>
+                            Imprimer ce Cahier des Charges
+                        </button>
+                        <button class="btn btn-outline-gradient btn-lg" onclick="scrollToTop()">
+                            <i class="bi bi-arrow-up-circle me-2"></i>
+                            Retour en Haut
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <div class="footer-gradient"></div>
+        <footer class="footer">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <h5>
+                            <i class="bi bi-building me-2"></i>
+                            MODE 83
+                        </h5>
+                        <p class="mb-3">
+                            Centre de formation professionnelle spécialisé en médiation numérique et développement web depuis 1990.
+                        </p>
+                        <p class="small mb-0">
+                            <i class="bi bi-geo-alt-fill me-2"></i>
+                            Draguignan, Var (83), France
+                        </p>
+                    </div>
+                    
+                    <div class="col-md-3 mb-4">
+                        <h5>Formation</h5>
+                        <ul class="list-unstyled">
+                            <li><a href="#" class="text-white-50">DWWM - Développeur Web</a></li>
+                            <li><a href="#" class="text-white-50">REMN - Médiation Numérique</a></li>
+                            <li><a href="#" class="text-white-50">Certifications</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="col-md-3 mb-4">
+                        <h5>Ressources</h5>
+                        <ul class="list-unstyled">
+                            <li><a href="#introduction" class="text-white-50">Introduction</a></li>
+                            <li><a href="#architecture" class="text-white-50">Architecture MVC</a></li>
+                            <li><a href="#etapes" class="text-white-50">Plan de développement</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+                
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <p class="mb-2">
+                            <strong>Cahier des Charges - Application MVC PHP PDO</strong>
+                        </p>
+                        <p class="small mb-0">
+                            © 2024 MODE 83 - Formation DWWM | Réalisé avec 
+                            <i class="bi bi-heart-fill text-danger mx-1"></i> 
+                            par Jean-Claude Lugo
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Scroll to Top Button -->
+    <div class="scroll-top" id="scrollTop">
+        <i class="bi bi-arrow-up"></i>
+    </div>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- JavaScript personnalisé -->
+    <script>
+        // ===== GÉNÉRATION DES PARTICULES =====
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const size = Math.random() * 60 + 20;
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight;
+                const delay = Math.random() * 15;
+                
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                particle.style.animationDelay = delay + 's';
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    
+                    // Update active nav link
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                }
+            });
+        });
+        
+        // ===== SCROLL TO TOP BUTTON =====
+        const scrollTopBtn = document.getElementById('scrollTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+        
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // ===== ACTIVE NAV ON SCROLL =====
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        function updateActiveNav() {
+            const scrollPosition = window.scrollY + 100;
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                const sectionId = section.getAttribute('id');
+                
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', updateActiveNav);
+        
+        // ===== ANIMATION DES PROGRESS BARS =====
+        function animateProgressBars() {
+            const progressBars = document.querySelectorAll('.progress-bar-custom');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const target = entry.target.getAttribute('data-target');
+                        entry.target.style.width = target + '%';
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            progressBars.forEach(bar => {
+                bar.style.width = '0%';
+                observer.observe(bar);
+            });
+        }
+        
+        // ===== ANIMATION CARDS ON SCROLL =====
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.feature-card, .timeline-item');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            elements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'all 0.6s ease';
+                observer.observe(el);
+            });
+        }
+        
+        // ===== COPIER CODE AU CLIC =====
+        document.querySelectorAll('.code-block').forEach(block => {
+            block.style.cursor = 'pointer';
+            block.title = 'Cliquer pour copier';
+            
+            block.addEventListener('click', () => {
+                const text = block.innerText;
+                navigator.clipboard.writeText(text).then(() => {
+                    // Feedback visuel
+                    const originalBg = block.style.background;
+                    block.style.background = '#10b981';
+                    setTimeout(() => {
+                        block.style.background = originalBg;
+                    }, 300);
+                    
+                    // Toast notification
+                    showToast('Code copié dans le presse-papiers !');
+                });
+            });
+        });
+        
+        // ===== TOAST NOTIFICATION =====
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 30px;
+                right: 30px;
+                background: var(--gradient-4);
+                color: white;
+                padding: 15px 25px;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                z-index: 10000;
+                animation: slideInRight 0.3s ease;
+            `;
+            toast.innerHTML = `<i class="bi bi-check-circle-fill me-2"></i>${message}`;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 2000);
+        }
+        
+        // ===== INITIALISATION =====
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            animateProgressBars();
+            animateOnScroll();
+            updateActiveNav();
+        });
+        
+        // ===== RESPONSIVE NAVIGATION =====
+        const navbar = document.querySelector('.sticky-nav');
+        let lastScroll = 0;
+        
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > lastScroll && currentScroll > 100) {
+                navbar.style.transform = 'translateY(-100%)';
+            } else {
+                navbar.style.transform = 'translateY(0)';
+            }
+            
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+</html>
